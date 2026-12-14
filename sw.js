@@ -1,5 +1,5 @@
 // Offline cache: network first for the page, cache first for everything else.
-const CACHE = 'night-market-v14';
+const CACHE = 'night-market-v15';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))));
 self.addEventListener('fetch', e => {
